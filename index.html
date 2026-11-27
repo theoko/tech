@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Be where it's built · Boston to the Bay · theoko</title>
+<meta name="description" content="If you want to be in tech, be where it's built. A five-stop plan to move from Boston to the San Francisco Bay Area by summer 2027.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Cpath d='M7 22 Q16 4 25 12' fill='none' stroke='%23ff5a1f' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='25' cy='12' r='3' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+html,body{background:#0a0a0a;color:#f2f0ea}
+:root{
+  --bg:#0a0a0a;--fg:#f2f0ea;--muted:rgba(242,240,234,.64);--faint:rgba(242,240,234,.4);
+  --line:rgba(242,240,234,.12);--accent:#ff5a1f;
+  --sans:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);--ease-state:cubic-bezier(.4,0,.2,1);
+  --gut:clamp(20px,4.4vw,64px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:300 16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:var(--bg)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.mono{font:400 11px/1.2 var(--mono);letter-spacing:.18em;text-transform:uppercase}
+.grain{position:fixed;inset:-50%;z-index:100;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  padding:18px var(--gut);transition:background .3s var(--ease-state),backdrop-filter .3s}
+.nav.scrolled{background:rgba(10,10,10,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.mark{display:flex;align-items:baseline;gap:6px;text-decoration:none;font:500 17px/1 var(--sans);letter-spacing:-.03em}
+.mark span{font:400 12px/1 var(--mono);color:var(--accent);letter-spacing:.04em}
+.nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+.nav ul a{font:400 14px/1 var(--sans);color:var(--muted);text-decoration:none;transition:color .2s}
+.nav ul a:hover{color:var(--fg)}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 8px 0 22px;border-radius:999px;
+  font:500 14px/1 var(--sans);text-decoration:none;transition:transform .2s var(--ease-state),background .2s,color .2s}
+.pill:active{transform:scale(.97)}
+.pill .dot{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;transition:transform .25s var(--ease)}
+.pill:hover .dot{transform:translateX(2px) rotate(-45deg)}
+.pill--solid{background:var(--accent);color:#0a0a0a}
+.pill--solid .dot{background:#0a0a0a;color:var(--accent)}
+.pill--ghost{padding:0 22px;border:1px solid rgba(242,240,234,.22);color:var(--fg)}
+.pill--ghost:hover{background:rgba(242,240,234,.06)}
+.pill--sm{min-height:40px;padding-left:18px;font-size:13px}
+.pill--sm .dot{width:26px;height:26px}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:120px var(--gut) clamp(40px,7vh,72px);overflow:hidden}
+.hero__art{position:absolute;top:clamp(84px,13vh,140px);right:calc(var(--gut) * -.4);width:min(64vw,900px);height:auto;pointer-events:none}
+.hero__art .arc{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}
+.hero__art .ghost{fill:none;stroke:rgba(242,240,234,.16);stroke-width:1;stroke-dasharray:2 7}
+.hero__art text{font:400 11px var(--mono);letter-spacing:.18em;fill:var(--faint)}
+.hero__art .city{fill:var(--fg)}
+.hero__art .land{fill:var(--accent)}
+.eyebrow{color:var(--faint);margin:0 0 28px}
+.eyebrow b{font-weight:400;color:var(--accent)}
+.eyebrow .short{display:none}
+h1{margin:0;font:400 clamp(46px,8.2vw,134px)/.95 var(--sans);letter-spacing:-.048em}
+h1 .line{display:block;white-space:nowrap}
+h1 em{color:var(--muted);letter-spacing:-.025em;padding-right:.06em}
+h1 .w{display:inline-block}
+.hero__foot{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-top:clamp(28px,4.5vh,44px)}
+.sub{max-width:34rem;margin:0 0 26px;font-size:clamp(16px,1.25vw,18px);color:var(--muted)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.clocks{display:grid;grid-template-columns:auto auto;gap:6px 28px;text-align:right;padding-bottom:6px}
+.clocks .t{font:300 clamp(28px,2.6vw,40px)/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.clocks .mono{color:var(--faint)}
+.clocks .cap{grid-column:1/-1;color:var(--faint);margin-top:8px}
+
+/* entrance (fail-safe: only hidden when .js and not reduced) */
+.js .in{opacity:0;transform:translateY(24px);filter:blur(10px);
+  transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s),filter .9s var(--ease) var(--d,0s)}
+.ready .in{opacity:1;transform:none;filter:none}
+.hero__art .arc,.hero__art .land-g{transition:stroke-dashoffset 2s var(--ease) .5s,opacity .6s var(--ease) 2.1s}
+.js .hero__art .land-g{opacity:0}
+.ready .hero__art .land-g{opacity:1}
+
+/* sections */
+section{position:relative}
+.wrap{padding:clamp(96px,16vh,180px) var(--gut)}
+.kicker{color:var(--accent);margin:0 0 22px}
+h2{margin:0;font:400 clamp(36px,5.4vw,84px)/.98 var(--sans);letter-spacing:-.042em;max-width:16ch}
+h2 em{color:var(--muted)}
+.reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:clamp(56px,9vh,96px) 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.reasons li{padding:30px 32px 8px 0}
+.reasons li+li{padding-left:32px;border-left:1px solid var(--line)}
+.reasons .n{font:400 clamp(44px,4vw,60px)/1 var(--serif);font-style:italic;color:var(--accent)}
+.reasons h3{margin:18px 0 10px;font:400 22px/1.2 var(--sans);letter-spacing:-.02em}
+.reasons p{margin:0;color:var(--muted);max-width:30ch}
+.js [data-reveal]{opacity:0;transform:translateY(var(--y,30px));transition:opacity .8s var(--ease) var(--d,0s),transform .8s var(--ease) var(--d,0s)}
+.js [data-reveal].is-in{opacity:1;transform:none}
+
+/* route */
+.route{height:560vh}
+.stage{position:sticky;top:0;height:100vh;height:100dvh;min-height:600px;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,64px);
+  padding:96px var(--gut) 56px}
+.map{position:relative;width:100%}
+.map svg{display:block;width:100%;height:auto;overflow:hidden}
+.map .d{fill:rgba(242,240,234,.24);r:3.3px}
+.route-h{margin:0 0 28px;font:400 clamp(32px,3.6vw,56px)/1 var(--sans);letter-spacing:-.045em;max-width:none}
+.route-h em{color:var(--muted)}
+.map .rail{fill:none;stroke:rgba(242,240,234,.16);stroke-width:1.2;stroke-dasharray:3 6}
+.map .trail{fill:none;stroke:var(--accent);stroke-width:var(--tw,3);stroke-linecap:round}
+.map .stop circle{fill:var(--bg);stroke:rgba(242,240,234,.45);stroke-width:1.4;transition:fill .3s,stroke .3s}
+.map .stop.on circle{fill:var(--accent);stroke:var(--accent)}
+.map .stop text{font:400 13px var(--mono);letter-spacing:.14em;fill:var(--faint);transition:fill .3s}
+.map .stop.on text{fill:var(--fg)}
+.map .city text{font:400 17px var(--mono);letter-spacing:.16em;fill:var(--fg)}
+.map .city .sm{font-size:12px;fill:var(--faint)}
+.marker .halo{fill:rgba(255,90,31,.18)}
+.marker .core{fill:var(--accent)}
+.panel{position:relative;min-height:420px}
+.panel__top{display:flex;align-items:center;gap:16px;margin-bottom:34px;color:var(--faint)}
+.panel__top .cur{color:var(--accent)}
+.bar{flex:1;height:1px;background:var(--line);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0;background:var(--accent);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.step{position:absolute;left:0;right:0;top:64px;opacity:0;transform:translateY(18px);visibility:hidden;
+  transition:opacity .5s var(--ease-state),transform .6s var(--ease),visibility 0s .6s}
+.step.on{opacity:1;transform:none;visibility:visible;transition:opacity .5s var(--ease-state) .08s,transform .7s var(--ease) .08s,visibility 0s}
+.step .when{color:var(--faint);margin:0 0 16px}
+.step h3{margin:0 0 14px;font:400 clamp(30px,3.1vw,48px)/1 var(--sans);letter-spacing:-.04em}
+.step h3 em{color:var(--muted)}
+.step p{margin:0 0 20px;color:var(--muted);max-width:34ch}
+.step ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.step li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;color:rgba(242,240,234,.82)}
+.step li svg{flex:none;margin-top:5px}
+
+/* rules + arrive */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,24px);margin-top:clamp(48px,8vh,80px)}
+.rule{padding:30px 28px 32px;border:1px solid var(--line);border-radius:24px;background:rgba(242,240,234,.025)}
+.rule .mono{color:var(--faint)}
+.rule h3{margin:40px 0 10px;font:400 26px/1.1 var(--sans);letter-spacing:-.03em}
+.rule p{margin:0;color:var(--muted)}
+.arrive{padding:clamp(80px,14vh,160px) var(--gut) 40px;border-top:1px solid var(--line);overflow:hidden}
+.mega{margin:0;font:400 clamp(52px,11.5vw,200px)/.88 var(--sans);letter-spacing:-.06em}
+.mega em{color:var(--accent);letter-spacing:-.035em}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:clamp(64px,12vh,120px);color:var(--faint)}
+.foot a{text-decoration:none;transition:color .2s}
+.foot a:hover{color:var(--fg)}
+
+@media (max-width:1023px){
+  .nav ul{display:none}
+  .hero__art{width:118vw;right:-30vw;top:92px;opacity:.75}
+  .hero__foot{flex-direction:column;align-items:flex-start;gap:30px}
+  .clocks{text-align:left}
+  h1 .line{white-space:normal}
+  .reasons,.rules{grid-template-columns:1fr}
+  .reasons li,.reasons li+li{padding:26px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;padding:80px var(--gut) 24px;gap:14px}
+  .panel{min-height:0}
+  .panel__top{margin-bottom:0}
+  .step{top:44px}
+  .step h3{font-size:clamp(26px,7vw,34px)}
+  .step p{font-size:15px;margin-bottom:14px}
+  .step li{font-size:14px;padding:8px 0}
+  .map .city text{font-size:30px}
+  .map .city .sm,.map .stop text,.route-h,.eyebrow .full{display:none}
+  .map .d{r:5.4px}
+  .map{--tw:7}
+  .map .stop circle{r:12px;stroke-width:3}
+  .eyebrow .short{display:inline}
+}
+@media (max-width:1023px) and (max-height:760px){.step ul li:nth-child(3){display:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .in,.js [data-reveal]{opacity:1;transform:none;filter:none;transition:none}
+  .hero__art .arc{transition:none}.js .hero__art .land-g{opacity:1;transition:none}
+  .step,.step.on{transition:none;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="mark" href="#top" aria-label="theoko tech, back to top">theoko<span>/tech</span></a>
+  <nav aria-label="Sections"><ul>
+    <li><a href="#why">Why</a></li><li><a href="#route">Route</a></li><li><a href="#rules">Rules</a></li>
+  </ul></nav>
+  <a class="pill pill--solid pill--sm" href="#route">See the route <span class="dot" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <svg class="hero__art" viewBox="0 0 900 300" aria-hidden="true">
+    <path class="ghost" d="M820 210 Q470 -40 80 200"/>
+    <path class="arc" id="heroArc" d="M820 210 Q470 -40 80 200"/>
+    <circle class="city" cx="820" cy="210" r="4"/>
+    <text x="804" y="244" text-anchor="end">BOS</text>
+    <g class="land-g"><circle class="land" cx="80" cy="200" r="5"/><circle cx="80" cy="200" r="14" fill="none" stroke="#ff5a1f" stroke-opacity=".4"/>
+    <text x="96" y="236">SFO</text></g>
+  </svg>
+
+  <p class="mono eyebrow in" style="--d:.1s"><span class="full">BOS 42.36°N 71.06°W <b>→</b> SFO 37.77°N 122.42°W · 2,693 mi</span><span class="short">BOS <b>→</b> SFO · 2,693 mi</span></p>
+  <h1 id="h1" aria-label="If you want to be in tech, be where it's built.">
+    <span class="line" aria-hidden="true"><span class="w in">If</span> <span class="w in">you</span> <span class="w in">want</span> <span class="w in">to</span> <span class="w in">be</span> <span class="w in">in</span> <span class="w in">tech,</span></span>
+    <span class="line" aria-hidden="true"><span class="w in">be</span> <em class="w in">where</em> <em class="w in">it's</em> <em class="w in">built.</em></span>
+  </h1>
+  <div class="hero__foot">
+    <div>
+      <p class="sub in" style="--d:1s">My plan to get from Boston to the Bay Area by summer 2027. The offer comes first, then the lease. I bring five years of AI and backend work at Dell, and an MBA that finishes in May.</p>
+      <div class="ctas in" style="--d:1.12s">
+        <a class="pill pill--solid" href="#route">See the route <span class="dot" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="pill pill--ghost" href="#why">Why the Valley</a>
+      </div>
+    </div>
+    <div class="clocks in" style="--d:1.25s" aria-label="Local times">
+      <span class="mono">Boston</span><span class="mono">San Francisco</span>
+      <span class="t" id="tBos">--:--</span><span class="t" id="tSf">--:--</span>
+      <span class="mono cap">Three hours and one move apart</span>
+    </div>
+  </div>
+</section>
+
+<section id="why" aria-labelledby="whyH">
+  <div class="wrap">
+    <p class="mono kicker" data-reveal>01 · Why the Valley</p>
+    <h2 id="whyH" data-reveal style="--y:40px">Tech isn't an industry. <em>It's an address.</em></h2>
+    <ul class="reasons" data-stagger="120" data-stagger-base="150">
+      <li data-reveal><div class="n">i.</div><h3>The density</h3><p>The founders, investors and engineers who decide what ships next all live within a short train ride of each other.</p></li>
+      <li data-reveal><div class="n">ii.</div><h3>The labs</h3><p>Many of the companies building frontier models, and the tools around them, are based in San Francisco and the South Bay.</p></li>
+      <li data-reveal><div class="n">iii.</div><h3>The collisions</h3><p>Meetups, demo days and dinners happen there every week. Each one is a chance to meet the person who changes the trajectory.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="route" id="route" aria-labelledby="routeH">
+  <div class="stage">
+    <div class="map">
+      <p class="mono kicker" style="margin:0 0 14px">02 · The route</p>
+      <h2 id="routeH" class="route-h">Five stops. <em>One direction.</em></h2>
+      <svg id="mapSvg" viewBox="0 0 1000 470" role="img" aria-label="Dot map of the United States with a route from Boston to San Francisco in five stops">
+        <g id="dots"></g>
+        <path class="rail" id="rail" d="M914 150 Q500 -40 44 228"/>
+        <path class="trail" id="trail" d="M914 150 Q500 -40 44 228"/>
+        <g id="stops"></g>
+        <g class="city"><text x="914" y="194" text-anchor="end">BOS</text><text class="sm" x="914" y="214" text-anchor="end">BOSTON, MA</text></g>
+        <g class="city"><text x="58" y="276">SFO</text><text class="sm" x="58" y="296">SAN FRANCISCO, CA</text></g>
+        <g class="marker" id="marker"><circle class="halo" r="16"/><circle class="core" r="6"/></g>
+      </svg>
+    </div>
+
+    <div class="panel" aria-live="polite">
+      <div class="panel__top mono"><span class="cur" id="cur">01</span><span>/ 05</span><span class="bar"><i id="bar"></i></span></div>
+
+      <article class="step on">
+        <p class="mono when">Now → Jan 2027 · Boston</p>
+        <h3>Sharpen <em>the pitch.</em></h3>
+        <p>Make the story one sentence a Bay Area hiring manager repeats to the team.</p>
+        <ul>
+          <li><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="#ff5a1f" stroke-width="1.4"/></svg>Lead with the work: RAG and fine-tuning at Dell, plus an eval set of 12,500+ reviewed pairs</li>
+          <li><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="#ff5a1f" stroke-width="1.4"/></svg>Ship one public AI project people can open and use</li>
+          <li><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="#ff5a1f" stroke-width="1.4"/></svg>Target list: 50 Bay Area teams in AI infrastructure, dev tools and applied AI</li>
+        </ul>
+      </article>
+
+      <article class="step">
+        <p class="mono when">Feb → Mar 2027 · Remote</p>
+        <h3>Get known <em>before arriving.</em></h3>
+        <p>Cold applications are the slowest way in. Let people vouch for me before I walk in the door.</p>
+        <ul>
+          <li><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="#ff5a1f" stroke-width="1.4"/></svg>Two warm intros a week through former colleagues already in the Bay</li>
+          <li><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="#ff5a1f" stroke-width="1.4"/></svg>Run first-round interviews over video from Boston</li>
+          <li><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="#ff5a1f" stroke-width="1.4"/></svg>Write in public about what I build, every two weeks</li>
+        </ul>
+      </article>
+
+      <article class="step">
+        <p class="mono when">Apr 2027 · San Francisco, one week</p>
+        <h3>Fly out. <em>Stack the onsites.</em></h3>
+        <p>One week in the city, with every in-person conversation booked into it.</p>
+        <ul>
+          <li><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="#ff5a1f" stroke-width="1.4"/></svg>Final rounds back to back, Monday to Thursday</li>
+          <li><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="#ff5a1f" stroke-width="1.4"/></svg>Coffee with every intro who said yes</li>
+          <li><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="#ff5a1f" stroke-width="1.4"/></svg>Two evening meetups, then walk the neighborhoods to live in</li>
+        </ul>
+      </article>
+
+      <article class="step">
+        <p class="mono when">May 2027 · Boston</p>
+        <h3>Graduate <em>with an offer.</em></h3>
+        <p>Finish the MBA at Boston College with a signed offer and every piece of paperwork settled.</p>
+        <ul>
+          <li><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="#ff5a1f" stroke-width="1.4"/></svg>Pick the team where I ship the most in year one, not the biggest logo</li>
+          <li><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="#ff5a1f" stroke-width="1.4"/></svg>Negotiate the start date and the relocation support together</li>
+          <li><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="#ff5a1f" stroke-width="1.4"/></svg>No lease until the start date is in writing</li>
+        </ul>
+      </article>
+
+      <article class="step">
+        <p class="mono when">Summer 2027 · Bay Area</p>
+        <h3>Land, <em>then compound.</em></h3>
+        <p>Moving is the start. The real return is the second and third year.</p>
+        <ul>
+          <li><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="#ff5a1f" stroke-width="1.4"/></svg>Three-month furnished sublet near Caltrain, then a real lease</li>
+          <li><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="#ff5a1f" stroke-width="1.4"/></svg>One event a week, every week, for the first year</li>
+          <li><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="#ff5a1f" stroke-width="1.4"/></svg>Ship something at work that users touch within 90 days</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="rules" aria-labelledby="rulesH">
+  <div class="wrap">
+    <p class="mono kicker" data-reveal>03 · Three rules</p>
+    <h2 id="rulesH" data-reveal style="--y:40px">Moving is easy. <em>Landing well isn't.</em></h2>
+    <div class="rules" data-stagger="120" data-stagger-base="100">
+      <article class="rule" data-reveal><span class="mono">Rule 01</span><h3>Offer before lease</h3><p>The move follows a signed offer. Nothing gets booked on hope.</p></article>
+      <article class="rule" data-reveal><span class="mono">Rule 02</span><h3>Warm beats cold</h3><p>One referral from someone who has seen my work is worth a hundred applications.</p></article>
+      <article class="rule" data-reveal><span class="mono">Rule 03</span><h3>Ship in public</h3><p>The work should reach SF before I do. Show it; don't just describe it.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="arrive" aria-label="Arrival">
+  <p class="mono kicker" data-reveal>04 · Arrival</p>
+  <p class="mega" data-reveal style="--y:50px">Arriving<br><em>summer 2027.</em></p>
+  <footer class="foot mono">
+    <span>Theodore Konstantopoulos · Boston, MA → San Francisco, CA</span>
+    <span>Plan as of Nov 2026 · dates are targets</span>
+    <a href="https://github.com/theoko">github.com/theoko ↗</a>
+  </footer>
+</section>
+</main>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mobile = matchMedia('(max-width: 1023px)');
+  const root = document.documentElement;
+
+  // hero words: stagger 0.25 + i*0.08s
+  document.querySelectorAll('h1 .w').forEach((w, i) => w.style.setProperty('--d', (0.25 + i * 0.08).toFixed(2) + 's'));
+  const arc = document.getElementById('heroArc');
+  const al = arc.getTotalLength();
+  arc.style.strokeDasharray = al;
+  arc.style.strokeDashoffset = reduce ? 0 : al;
+  requestAnimationFrame(() => requestAnimationFrame(() => { root.classList.add('ready'); arc.style.strokeDashoffset = 0; }));
+
+  // nav state
+  const nav = document.getElementById('nav');
+  const onNav = () => nav.classList.toggle('scrolled', scrollY > 40);
+
+  // clocks
+  const fmt = tz => new Intl.DateTimeFormat('en-US', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: tz });
+  const fb = fmt('America/New_York'), fs = fmt('America/Los_Angeles');
+  const tB = document.getElementById('tBos'), tS = document.getElementById('tSf');
+  const tick = () => { const d = new Date(); tB.textContent = fb.format(d); tS.textContent = fs.format(d); };
+  tick(); setInterval(tick, 15000);
+
+  // reveals
+  document.querySelectorAll('[data-stagger]').forEach(g => {
+    const s = +g.dataset.stagger, b = +(g.dataset.staggerBase || 0);
+    g.querySelectorAll('[data-reveal]').forEach((el, i) => el.style.setProperty('--d', (b + i * s) + 'ms'));
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }),
+    { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+
+  // dot map: lower-48 outline (lon,lat), equirectangular into 1000x470 (lon -125..-66, lat 50..24)
+  const US = [[-124.7,48.4],[-123,49],[-95,49],[-89.5,48],[-84.5,46.5],[-82.5,45.3],[-82.4,43],[-79,43.3],[-76,44],[-75,45],[-71.5,45],[-69.2,47.4],[-67.8,47],[-67,44.8],[-70,43.7],[-70.6,42.7],[-70,41.7],[-71.9,41.3],[-74,40.5],[-74,39.2],[-75.5,38.5],[-76,37],[-75.6,35.2],[-77,34.6],[-79,33.6],[-81,32],[-81.4,30.4],[-80.1,27],[-80.4,25.2],[-81.8,25.9],[-82.7,28],[-83.7,29.9],[-85.4,29.7],[-87.6,30.3],[-89.6,30.2],[-90,29.1],[-91.5,29.5],[-93.8,29.7],[-95,29.2],[-97.2,27.6],[-97.4,25.9],[-99.2,26.5],[-100.3,28.2],[-101.4,29.8],[-103.1,29],[-104.5,29.6],[-106.5,31.8],[-108.2,31.3],[-111.1,31.3],[-114.8,32.5],[-117.1,32.5],[-118.5,34],[-120.6,34.6],[-121.9,36.6],[-122.5,37.8],[-123.7,39],[-124.2,40.5],[-124.2,42],[-124.1,44],[-123.9,46.2]];
+  const X = lon => (lon + 125) / 59 * 1000, Y = lat => (50 - lat) / 26 * 470;
+  const inside = (x, y) => { let c = false; for (let i = 0, j = US.length - 1; i < US.length; j = i++) {
+    const [xi, yi] = US[i], [xj, yj] = US[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+  const NS = 'http://www.w3.org/2000/svg';
+  let html = '';
+  for (let lat = 49.5; lat > 24.5; lat -= 0.9) for (let lon = -124.6; lon < -66.5; lon += 0.9)
+    if (inside(lon, lat)) html += `<circle class="d" cx="${X(lon).toFixed(1)}" cy="${Y(lat).toFixed(1)}" r="2.6"/>`;
+  document.getElementById('dots').innerHTML = html;
+
+  // route
+  const trail = document.getElementById('trail'), marker = document.getElementById('marker');
+  const L = trail.getTotalLength();
+  trail.style.strokeDasharray = L;
+  const N = 5, stopsG = document.getElementById('stops');
+  const labels = ['01','02','03','04','05'];
+  const stopEls = labels.map((t, i) => {
+    const pt = trail.getPointAtLength(L * i / (N - 1));
+    const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'stop');
+    g.innerHTML = `<circle cx="${pt.x}" cy="${pt.y}" r="7"/><text x="${pt.x}" y="${pt.y - 18}" text-anchor="middle">${t}</text>`;
+    stopsG.appendChild(g); return g;
+  });
+  const steps = [...document.querySelectorAll('.step')], cur = document.getElementById('cur'), bar = document.getElementById('bar');
+  const sec = document.getElementById('route');
+  let target = 0, p = 0, raf = 0, active = -1;
+  const read = () => { const r = sec.getBoundingClientRect(); const span = sec.offsetHeight - innerHeight;
+    target = Math.min(1, Math.max(0, -r.top / span)); };
+  const render = () => {
+    const pt = trail.getPointAtLength(L * p);
+    trail.style.strokeDashoffset = L * (1 - p);
+    marker.setAttribute('transform', `translate(${pt.x} ${pt.y}) scale(${mobile.matches ? 2 : 1.15})`);
+    bar.style.setProperty('--p', p.toFixed(4));
+    const i = Math.round(p * (N - 1)); // nearest stop drives the panel, so map and text always agree
+    stopEls.forEach((g, k) => g.classList.toggle('on', k <= i));
+    if (i !== active) { active = i; steps.forEach((s, k) => s.classList.toggle('on', k === i)); cur.textContent = labels[i]; }
+  };
+  const loop = () => { p += (target - p) * 0.12; if (Math.abs(target - p) < 0.0005) p = target;
+    render(); raf = p === target ? 0 : requestAnimationFrame(loop); };
+  const onScroll = () => { onNav(); read(); if (reduce) { p = target; render(); } else if (!raf) raf = requestAnimationFrame(loop); };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  read(); p = target; render(); onNav();
+})();
+</script>
+</body>
+</html>
